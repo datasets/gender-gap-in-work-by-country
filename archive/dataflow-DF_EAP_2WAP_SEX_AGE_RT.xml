@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v8.19.6.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF1189</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2026-12-10T10:01:42.8883332+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DF_EAP_2WAP_SEX_AGE_RT" agencyID="ILO" version="1.0" isExternalReference="false" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>04/12/2026 22:24:10</common:AnnotationTitle>
+            <common:AnnotationType>LAST_UPDATE</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>AGE</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>REF_AREA,SEX,TIME_PERIOD</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>FREQ=A,endPeriod=2029-12-31,AGE=AGE_YTHADULT_YGE15+AGE_YTHADULT_Y15-64+AGE_YTHADULT_Y15-24+AGE_YTHADULT_YGE25,SEX=SEX_T,LASTNOBSERVATIONS=1</common:AnnotationTitle>
+            <common:AnnotationType>DEFAULT</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>636500</common:AnnotationTitle>
+            <common:AnnotationType>ORDER</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>363500</common:AnnotationTitle>
+            <common:AnnotationType>SEARCH_WEIGHT</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Labour force participation rate by sex and age -- ILO modelled estimates, Nov. 2026</common:Name>
+        <common:Name xml:lang="es">Tasa de participación en la fuerza de trabajo según sexo y edad -- Estimaciones modeladas de la OIT, Nov. 2026</common:Name>
+        <common:Name xml:lang="fr">Taux de participation de la main-d'oeuvre par sexe et âge -- Estimations modélisées du BIT, Nov. 2026</common:Name>
+        <common:Description xml:lang="en">&lt;strong&gt;Imputed observations are not based on national data, are subject to high uncertainty and should not be used for country comparisons or rankings. &lt;/strong&gt;This series is based on the 13th ICLS definitions. The labour force participation rate is the labour force as a percent of the working-age population. The labour force is the sum of all persons of working age who are employed and those who are unemployed. For more information, refer to the &lt;a href = "https://ilostat.ilo.org/databases/iloest/description/"&gt;ILO Modelled Estimates (ILOEST) database description&lt;/a&gt;.</common:Description>
+        <common:Description xml:lang="es">&lt;strong&gt;Las observaciones imputadas no se basan en datos nacionales, están sujetas a una gran incertidumbre y no deben utilizarse para comparaciones o clasificaciones de países. &lt;/strong&gt;Esta serie se basa en las definiciones de la 13.ª CIET. La tasa de participación en la fuerza de trabajo corresponde a la fuerza de trabajo expresada en porcentaje de la población en edad de trabajar. La fuerza de trabajo se refiere a la suma de todas las personas en edad de trabajar que están empleadas Para obtener más información, consulte la &lt;a href = "https://ilostat.ilo.org/es/databases/iloest/description/"&gt;descripción de la base de datos Estimaciones de la OIT (ILOEST)&lt;/a&gt;.</common:Description>
+        <common:Description xml:lang="fr">&lt;strong&gt;Les observations imputées ne sont pas basées sur des données nationales, sont soumises à une grande incertitude et ne doivent pas être utilisées pour des comparaisons ou des classements de pays. &lt;/strong&gt;Cette série est basée sur les définitions de la 13e CIST. Le taux de participation dans la main-d'oeuvre exprimée en pourcentage de la population en âge de travailler. La main-d'oeuvre est la somme de toutes les personnes en âge de travailler qui sont employées et celles qui sont au chômage. Pour plus d'informations, reportez-vous à la &lt;a href = "https://ilostat.ilo.org/fr/databases/iloest/description/"&gt;description de la base de données Estimations modélisées de l'OIT (ILOEST)&lt;/a&gt;.</common:Description>
+        <structure:Structure>
+          <Ref id="EAP_2WAP_SEX_AGE_RT" version="1.0" agencyID="ILO" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+  </message:Structures>
+</message:Structure>

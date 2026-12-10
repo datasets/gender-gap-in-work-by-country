@@ -1,0 +1,82 @@
+{
+  "indicators": [
+    "EAP_2WAP_SEX_AGE_RT_A",
+    "SDG_T552_NOC_RT_A",
+    "EAR_GGAP_OCU_RT_A"
+  ],
+  "edition": "Nov. 2026",
+  "ilostat_last_update": {
+    "EAP_2WAP_SEX_AGE_RT_A": "04/12/2026 22:24:10",
+    "SDG_T552_NOC_RT_A": "06/12/2026 06:59:46",
+    "EAR_GGAP_OCU_RT_A": "29/11/2026 07:37:27"
+  },
+  "retrieved": "2026-12-10",
+  "files": [
+    {
+      "name": "EAP_2WAP_SEX_AGE_RT_A.csv.gz",
+      "url": "https://rplumber.ilo.org/data/indicator?id=EAP_2WAP_SEX_AGE_RT_A&format=.csv.gz",
+      "bytes": 1768877,
+      "sha256": "308cc37756c3f3aa198869ba647795051348662e9f486324229d8c2b08efd088"
+    },
+    {
+      "name": "SDG_T552_NOC_RT_A.csv.gz",
+      "url": "https://rplumber.ilo.org/data/indicator?id=SDG_T552_NOC_RT_A&format=.csv.gz",
+      "bytes": 34142,
+      "sha256": "b542912d6999dc361afcd8271687ccce1480f73b90b9ba540033026745ee8515"
+    },
+    {
+      "name": "EAR_GGAP_OCU_RT_A.csv.gz",
+      "url": "https://rplumber.ilo.org/data/indicator?id=EAR_GGAP_OCU_RT_A&format=.csv.gz",
+      "bytes": 101618,
+      "sha256": "a4bc511d6b8058777f6480372316f3b7c4b0c88b40c0474ecc09ad355949148e"
+    },
+    {
+      "name": "toc-indicator.csv",
+      "url": "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv",
+      "bytes": 3716,
+      "sha256": "5b98ac21cec59b075d87034948cf775919f572068210bcf9aa03aa36697fbff2"
+    },
+    {
+      "name": "dic-ref_area.csv",
+      "url": "https://rplumber.ilo.org/metadata/dic/?var=ref_area&lang=en&format=.csv",
+      "bytes": 6540,
+      "sha256": "44474c63f8fc0eefde762556a9615fb50c2036152319b66f0a2187cb6087626e"
+    },
+    {
+      "name": "dic-classif1.csv",
+      "url": "https://rplumber.ilo.org/metadata/dic/?var=classif1&lang=en&format=.csv",
+      "bytes": 81813,
+      "sha256": "2104410ebb8119cf4f7f4e64949a1a73d948e5d045594758a93108602ca365a0"
+    },
+    {
+      "name": "dic-obs_status.csv",
+      "url": "https://rplumber.ilo.org/metadata/dic/?var=obs_status&lang=en&format=.csv",
+      "bytes": 126,
+      "sha256": "9035f5213171a0874919548bdb17e6e3d7bd1590527d8eb2df1a1ad267564249"
+    },
+    {
+      "name": "dataflow-DF_EAP_2WAP_SEX_AGE_RT.xml",
+      "url": "https://sdmx.ilo.org/rest/dataflow/ILO/DF_EAP_2WAP_SEX_AGE_RT?detail=full",
+      "bytes": 5467,
+      "sha256": "102994493d57d6e83e480c5d9fc9942f2ef8b3dbd90708a1ce2faa5f5e82feed"
+    },
+    {
+      "name": "dataflow-DF_SDG_T552_NOC_RT.xml",
+      "url": "https://sdmx.ilo.org/rest/dataflow/ILO/DF_SDG_T552_NOC_RT?detail=full",
+      "bytes": 6652,
+      "sha256": "6f9fc15e9193217f6a6b19a178db0d4d193e23a5663c9bbf2599d82406ea1fbe"
+    },
+    {
+      "name": "dataflow-DF_EAR_GGAP_OCU_RT.xml",
+      "url": "https://sdmx.ilo.org/rest/dataflow/ILO/DF_EAR_GGAP_OCU_RT?detail=full",
+      "bytes": 7335,
+      "sha256": "c1f64a567e207e32b6c6d83761b878a53b80cff7597cdb7c2492d4a0cb685598"
+    },
+    {
+      "name": "ilo-rights-and-permissions.html",
+      "url": "https://www.ilo.org/rights-and-permissions",
+      "bytes": 45666,
+      "sha256": "f298d910f74a06743b08118ffbb4495ce81c6dbf52087b35a6428e60aa980f50"
+    }
+  ]
+}

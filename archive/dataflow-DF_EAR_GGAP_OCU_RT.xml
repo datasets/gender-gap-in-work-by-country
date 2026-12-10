@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v8.19.6.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF1192</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2026-12-10T10:01:43.112185+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DF_EAR_GGAP_OCU_RT" agencyID="ILO" version="1.0" isExternalReference="false" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>29/11/2026 07:37:27</common:AnnotationTitle>
+            <common:AnnotationType>LAST_UPDATE</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>OCU</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>REF_AREA,TIME_PERIOD</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>FREQ=A,endPeriod=2025-12-31,OCU=OCU_ISCO08_TOTAL+OCU_ISCO08_1+OCU_ISCO08_2+OCU_ISCO08_3+OCU_ISCO08_4+OCU_ISCO08_5+OCU_ISCO08_6+OCU_ISCO08_7+OCU_ISCO08_8+OCU_ISCO08_9+OCU_ISCO08_96+OCU_ISCO08_0+OCU_ISCO08_X,LASTNOBSERVATIONS=1</common:AnnotationTitle>
+            <common:AnnotationType>DEFAULT</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>558500</common:AnnotationTitle>
+            <common:AnnotationType>ORDER</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>441500</common:AnnotationTitle>
+            <common:AnnotationType>SEARCH_WEIGHT</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Gender wage gap by occupation</common:Name>
+        <common:Name xml:lang="es">Brecha salarial de género según ocupación</common:Name>
+        <common:Name xml:lang="fr">Écart de salaires entre hommes et femmes par profession</common:Name>
+        <common:Description xml:lang="en">&lt;strong&gt;With the aim of promoting international comparability, statistics presented on ILOSTAT are based on standard international definitions wherever feasible and may differ from official national figures. &lt;/strong&gt; The gender wage gap is unadjusted and is calculated as the difference between average earnings of men and average earnings of women expressed as a percentage of average earnings of men. This indicator provides a measure of the relative difference between the earnings of men and those of women. Data disaggregated by occupation are provided according to the latest version of the International Standard Classification of Occupations (ISCO). Data may have been regrouped from the national classifications, which may not be strictly compatible with ISCO. For more information, refer to the &lt;a href="https://ilostat.ilo.org/databases/cond/description/"&gt;Wages and Working Time Statistics (COND) database description&lt;/a&gt;.</common:Description>
+        <common:Description xml:lang="es">&lt;strong&gt;Con el objetivo de promover la comparabilidad internacional, las estadísticas presentadas en ILOSTAT se basan en definiciones internacionales estándar siempre que sea posible y pueden diferir de las cifras nacionales oficiales. &lt;/strong&gt;Esta serie se basa en las definiciones de la 13.ª CIET. Para la comparabilidad de series temporales, incluye países que han implementado las normas de la 19.ª CIET, cuyos datos también están disponibles en la base de datos Work Statistics -- 19.ª CIET (WORK). La brecha salarial de género es sin ajustar y se calcula como la diferencia entre las ganancias promedio de los hombres y las ganancias promedio de las mujeres, expresada en porcentaje de las ganancias promedio de los hombres. Este indicador refleja la diferencia relativa entre las ganancias de los hombres y las de las mujeres. Los datos desagregados por ocupación se presentan utilizando la versión más reciente disponible de la Clasificación Internacional Uniforme de Ocupaciones (CIUO). Puede que los datos hayan sido reclasificados a partir de clasificaciones nacionales, que pueden no ser estrictamente comparable con la CIUO. Para obtener más información, consulte la &lt;a href="https://ilostat.ilo.org/es/databases/cond/description/"&gt;descripción de la base de datos Estadísticas sobre salarios y tiempo de trabajo (COND)&lt;/a&gt;.</common:Description>
+        <common:Description xml:lang="fr">&lt;strong&gt;Dans le but de promouvoir la comparabilité internationale, les statistiques présentées sur ILOSTAT sont basées sur des définitions internationales standard dans la mesure du possible et peuvent différer des chiffres nationaux officiels. &lt;/strong&gt;Cette série est basée sur les définitions de la 13e CIST. Pour la comparabilité des séries chronologiques, elle inclut les pays qui ont mis en &gt;uvre les normes de la 19e CIST, pour lesquels des données sont également disponibles dans la base de données Statistiques du travail -- 19e CIST (WORK). L'écart de salaires entre hommes et femmes est non ajusté et est calculé comme la différence entre les gains moyens des hommes et ceux des femmes, exprimée en pourcentage des gains moyens des hommes. Cet indicateur fournit une mesure de la différence relative entre les gains des hommes et ceux des femmes. Les données ventilées par profession sont présentées conformément à la version plus récente de la Classification Internationale Type des Professions (CITP) disponible. Les données peuvent avoir été reclassées à partir de classifications nationales, qui peuvent ne pas être strictement comparables à la CITP. Pour plus d'informations, reportez-vous à la &lt;a href="https://ilostat.ilo.org/fr/databases/cond/description/"&gt;description de la base de données Statistiques sur les salaires et le temps de travail (COND)&lt;/a&gt;.</common:Description>
+        <structure:Structure>
+          <Ref id="EAR_GGAP_OCU_RT" version="1.0" agencyID="ILO" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+  </message:Structures>
+</message:Structure>

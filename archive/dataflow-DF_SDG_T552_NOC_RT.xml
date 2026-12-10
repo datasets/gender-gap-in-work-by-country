@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v8.19.6.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF1191</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2026-12-10T10:01:43.004817+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DF_SDG_T552_NOC_RT" agencyID="ILO" version="1.0" isExternalReference="false" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>06/12/2026 06:59:46</common:AnnotationTitle>
+            <common:AnnotationType>LAST_UPDATE</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>REF_AREA,TIME_PERIOD</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>FREQ=A,endPeriod=2026-12-31,NOC=NOC_VALUE,LASTNOBSERVATIONS=1</common:AnnotationTitle>
+            <common:AnnotationType>DEFAULT</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>101500</common:AnnotationTitle>
+            <common:AnnotationType>ORDER</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>898500</common:AnnotationTitle>
+            <common:AnnotationType>SEARCH_WEIGHT</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">SDG indicator 5.5.2: Proportion of women in managerial positions</common:Name>
+        <common:Name xml:lang="es">Indicador ODS 5.5.2: Proporción de mujeres en puestos gerenciales o directivos</common:Name>
+        <common:Name xml:lang="fr">Indicateur ODD 5.5.2: Proportion des femmes occupant des postes de direction</common:Name>
+        <common:Description xml:lang="en">&lt;strong&gt;Data may differ from nationally reported figures and the Global SDG Indicators Database due to differences in sources and/or reference years.&lt;/strong&gt; The female share of employment in managerial positions conveys the number of women in management as a percentage of employment in management. Employment in management is defined based on the International Standard Classification of Occupations. This series refers to total management (category 1 of ISCO-08 or ISCO-88). There is another series referring to senior and middle management only, thus excluding junior management (category 1 in both ISCO-08 and ISCO-88 minus category 14 in ISCO-08 and minus category 13 in ISCO-88). This indicator is calculated based on data on employment by sex and occupation. For more information, refer to the &lt;a href = "https://ilostat.ilo.org/databases/ilosdg/description/"&gt;Labour Market-related SDG Indicators (ILOSDG) database description&lt;/a&gt;.</common:Description>
+        <common:Description xml:lang="es">&lt;strong&gt;Los datos pueden diferir de las cifras reportadas a nivel nacional y de la base de datos de indicadores mundiales de los ODS debido a diferencias en las fuentes y / o años de referencia.&lt;/strong&gt; La proporción de mujeres en la ocupación en puestos gerenciales o directivos trasmite el número de mujeres en puestos gerenciales o directivos como porcentaje de la ocupación total en puestos gerenciales o directivos. La ocupación en puestos gerenciales o directivos se define a partir de la Clasificación Internacional Uniforme de ocupaciónes. Esta serie se refiere a la gestión total (categoría 1 de CIUO-08 o CIUO-88). Hay otra serie que se refiere únicamente a la alta y media dirección, excluyendo así a la alta dirección (categoría 1 tanto en la CIUO-08 como en la CIUO-88 menos la categoría 14 en la CIUO-08 y menos la categoría 13 en la CIUO-88). Este indicador se calcula a partir de datos sobre las personas en la ocupación según sexo y ocupación. Para obtener más información, consulte la &lt;a href = "https://ilostat.ilo.org/es/databases/ilosdg/description/"&gt;descripción de la base de datos Indicadores de los ODS relacionados con el mercado laboral (ILOSDG)&lt;/a&gt;.</common:Description>
+        <common:Description xml:lang="fr">&lt;strong&gt;Les données peuvent différer des chiffres communiqués au niveau national et de la base de données des indicateurs mondiaux des ODD en raison de différences dans les sources et/ou les années de référence.&lt;/strong&gt; La part des femmes dans l'emploi dans des postes de direction transmet le nombre de femmes occupant des postes de direction en pourcentage de l'emploi total dans des postes de direction. L'emploi dans des postes de direction se défini par rapport à la Classification Internationale Type des Professions. Cette série fait référence à la gestion totale (catégorie 1 de la CITP-08 ou CITP-88). Il existe une autre série se référant uniquement aux cadres supérieurs et intermédiaires, excluant ainsi les cadres inférieurs (catégorie 1 dans les deux CITP-08 et CITP-88 moins catégorie 14 dans la CITP-08 et moins la catégorie 13 dans la CITP-88). Cet indicateur est calculé à partir de données sur l'emploi par sexe et profession. Pour plus d'informations, reportez-vous à la &lt;a href = "https://ilostat.ilo.org/fr/databases/ilosdg/description/"&gt;description de la base de données Indicateurs des ODD liés au marché du travail (ILOSDG)&lt;/a&gt;.</common:Description>
+        <structure:Structure>
+          <Ref id="SDG_T552_NOC_RT" version="1.0" agencyID="ILO" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+  </message:Structures>
+</message:Structure>

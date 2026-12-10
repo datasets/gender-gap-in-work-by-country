@@ -1,0 +1,696 @@
+{
+  "name": "gender-gap-in-work-by-country",
+  "title": "Gender Gap in Work by Country",
+  "description": "How many women and men take part in the workforce in about 180 countries from 1990, with women's share of managers and the gender pay gap. In 2025, 49% of the world's women of working age were in the labour force, against 73% of men.",
+  "status": "monitored",
+  "version": "2026.11.0",
+  "keywords": [
+    "gender gap in work",
+    "female labour force participation",
+    "women in the workforce",
+    "women in management",
+    "women in managerial positions",
+    "gender pay gap by country",
+    "gender wage gap",
+    "labour force participation by sex",
+    "gender equality at work",
+    "ILO modelled estimates",
+    "ILOSTAT"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "ILO Rights and permissions, Data: \"As of 3 May 2023, databases and datasets together with the accompanying referential metadata are covered by the Creative Commons CC BY 4.0 licence.\" (Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/). Attribution: International Labour Organization, ILOSTAT.",
+      "path": "https://www.ilo.org/rights-and-permissions"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ILOSTAT bulk download: Labour force participation rate by sex and age -- ILO modelled estimates, Nov. 2026 (%), EAP_2WAP_SEX_AGE_RT_A (CSV)",
+      "path": "https://rplumber.ilo.org/data/indicator?id=EAP_2WAP_SEX_AGE_RT_A&format=.csv.gz"
+    },
+    {
+      "title": "ILOSTAT bulk download: SDG indicator 5.5.2: Proportion of women in managerial positions (%), SDG_T552_NOC_RT_A (CSV)",
+      "path": "https://rplumber.ilo.org/data/indicator?id=SDG_T552_NOC_RT_A&format=.csv.gz"
+    },
+    {
+      "title": "ILOSTAT bulk download: Gender wage gap by occupation (%), EAR_GGAP_OCU_RT_A (CSV)",
+      "path": "https://rplumber.ilo.org/data/indicator?id=EAR_GGAP_OCU_RT_A&format=.csv.gz"
+    },
+    {
+      "title": "ILOSTAT SDMX dataflow DF_EAP_2WAP_SEX_AGE_RT (definition and caveats)",
+      "path": "https://sdmx.ilo.org/rest/dataflow/ILO/DF_EAP_2WAP_SEX_AGE_RT?detail=full"
+    },
+    {
+      "title": "ILOSTAT SDMX dataflow DF_SDG_T552_NOC_RT (definition and caveats)",
+      "path": "https://sdmx.ilo.org/rest/dataflow/ILO/DF_SDG_T552_NOC_RT?detail=full"
+    },
+    {
+      "title": "ILOSTAT SDMX dataflow DF_EAR_GGAP_OCU_RT (definition and caveats)",
+      "path": "https://sdmx.ilo.org/rest/dataflow/ILO/DF_EAR_GGAP_OCU_RT?detail=full"
+    },
+    {
+      "title": "ILO Rights and permissions (terms)",
+      "path": "https://www.ilo.org/rights-and-permissions"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "path": "data/participation-gap.csv",
+      "name": "participation-gap",
+      "title": "Labour force participation of women and men, and the gap, by area, year and age group",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ILOSTAT area code: ISO 3166-1 alpha-3 for countries and territories; ILO codes X01-XA1 for aggregates (X01 = World)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area name as ILOSTAT gives it, e.g. \"Korea, Republic of\"."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country (country or territory); world; world_income_group (World Bank income groups as ILO uses them); region (ILO geographic region or subregion); region_income_group (a region split by income group); other_grouping (EU, G7, G20, BRICS and similar groupings). Filter to country before counting or ranking countries; aggregates overlap.",
+            "constraints": {
+              "enum": [
+                "country",
+                "world",
+                "world_income_group",
+                "region",
+                "region_income_group",
+                "other_grouping"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "1990 to 2029: national data to the latest year in ILO's edition, projections after (see basis)."
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "description": "15+ (everyone of working age, the headline) or 25-54 (prime working age, before study and retirement).",
+            "constraints": {
+              "enum": [
+                "15+",
+                "25-54"
+              ]
+            }
+          },
+          {
+            "name": "female_pct",
+            "type": "number",
+            "description": "Women's labour force participation rate: the percentage of women of the age group who are working or looking for work.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "male_pct",
+            "type": "number",
+            "description": "Men's labour force participation rate, same definition.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "gap_pp",
+            "type": "number",
+            "description": "Female rate minus male rate, in percentage points. Negative where fewer women than men take part (computed for this dataset).",
+            "constraints": {
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "observed (ILO flags both values R, \"Real value\", which we read as resting on national data); estimate (no ILO flag: model-based or imputed, ILO does not say which); projection (after the last year with national data, unless flagged R).",
+            "constraints": {
+              "enum": [
+                "observed",
+                "estimate",
+                "projection"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "area_code",
+          "age_group",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/women-in-management.csv",
+      "name": "women-in-management",
+      "title": "Share of managers who are women, by area and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ILOSTAT area code: ISO 3166-1 alpha-3 for countries and territories; ILO codes X01-XA1 for aggregates (X01 = World)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area name as ILOSTAT gives it, e.g. \"Korea, Republic of\"."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country (country or territory); world; world_income_group (World Bank income groups as ILO uses them); region (ILO geographic region or subregion); region_income_group (a region split by income group); other_grouping (EU, G7, G20, BRICS and similar groupings). Filter to country before counting or ranking countries; aggregates overlap.",
+            "constraints": {
+              "enum": [
+                "country",
+                "world",
+                "world_income_group",
+                "region",
+                "region_income_group",
+                "other_grouping"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "2000 to 2026."
+          },
+          {
+            "name": "women_share_pct",
+            "type": "number",
+            "description": "Women as a percentage of everyone employed in managerial positions (ISCO major group 1, all levels of management; ILO series SDG 5.5.2).",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "ILO's quality flag, blank when none: break (a break in the series: methodology, source or definition changed) or unreliable."
+          }
+        ],
+        "primaryKey": [
+          "area_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/pay-gap.csv",
+      "name": "pay-gap",
+      "title": "Gender pay gap by country and year, all occupations",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ILOSTAT area code: ISO 3166-1 alpha-3 for countries and territories; ILO codes X01-XA1 for aggregates (X01 = World)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area name as ILOSTAT gives it, e.g. \"Korea, Republic of\"."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the national survey or register. Years differ by country and are not every year."
+          },
+          {
+            "name": "pay_gap_pct",
+            "type": "number",
+            "description": "Men's average earnings minus women's, as a percentage of men's average earnings (unadjusted, all occupations). Positive: women earn less. Negative: women earn more, or the series is unreliable (see flag). Earnings definitions (hourly or monthly, employees only or all workers) differ by country.",
+            "constraints": {
+              "minimum": -1000,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "ILO's quality flag, blank when none: break (a break in the series: methodology, source or definition changed) or unreliable."
+          }
+        ],
+        "primaryKey": [
+          "area_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/latest.csv",
+      "name": "latest",
+      "title": "Latest figure of each series, one row per country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ILOSTAT area code: ISO 3166-1 alpha-3 for countries and territories; ILO codes X01-XA1 for aggregates (X01 = World)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area name as ILOSTAT gives it, e.g. \"Korea, Republic of\"."
+          },
+          {
+            "name": "participation_year",
+            "type": "integer",
+            "description": "Latest year with national data (basis observed) for both sexes, 15+; blank if none since the start of the five-year window before the last national-data year."
+          },
+          {
+            "name": "participation_female_pct",
+            "type": "number",
+            "description": "Women's participation rate, 15+, in participation_year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "participation_male_pct",
+            "type": "number",
+            "description": "Men's participation rate, 15+, in participation_year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "participation_gap_pp",
+            "type": "number",
+            "description": "Female minus male, percentage points.",
+            "constraints": {
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "participation_gap_rank",
+            "type": "integer",
+            "description": "1 = women furthest behind men, among countries with a participation_year."
+          },
+          {
+            "name": "gap_extreme",
+            "type": "string",
+            "description": "largest for the ten largest gaps, smallest for the ten smallest, blank otherwise (used by the chart)."
+          },
+          {
+            "name": "managers_year",
+            "type": "integer",
+            "description": "Latest year with a women-in-management figure."
+          },
+          {
+            "name": "women_managers_pct",
+            "type": "number",
+            "description": "Women's share of managers in managers_year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "pay_gap_year",
+            "type": "integer",
+            "description": "Latest year with a pay gap figure."
+          },
+          {
+            "name": "pay_gap_pct",
+            "type": "number",
+            "description": "Gender pay gap in pay_gap_year (see pay-gap.csv).",
+            "constraints": {
+              "minimum": -1000,
+              "maximum": 100
+            }
+          }
+        ],
+        "primaryKey": [
+          "area_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-participation",
+      "title": "Women and men in the world's labour force, 1991 to 2025",
+      "description": "About 49% of the world's women of working age were in the labour force in 2025, against 73% of men. The gap has narrowed from 28 points in 1991 to 24, but mostly because fewer men take part: the male rate fell from 79%, the female rate from 51%.",
+      "resourceName": "participation-gap",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "domain": [
+            1991,
+            2025
+          ]
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            40,
+            85
+          ],
+          "label": "Share of working-age people in the labour force (%)"
+        },
+        "marks": [
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "male_pct",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "filter": [
+              {
+                "field": "area_code",
+                "eq": "X01"
+              },
+              {
+                "field": "age_group",
+                "eq": "15+"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              },
+              {
+                "field": "year",
+                "gte": 1991
+              }
+            ],
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "female_pct",
+            "stroke": "#8b929d",
+            "filter": [
+              {
+                "field": "area_code",
+                "eq": "X01"
+              },
+              {
+                "field": "age_group",
+                "eq": "15+"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              },
+              {
+                "field": "year",
+                "gte": 1991
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "male_pct",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "area_code",
+                "eq": "X01"
+              },
+              {
+                "field": "age_group",
+                "eq": "15+"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              },
+              {
+                "field": "year",
+                "gte": 1991
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "v": 73.0,
+                "label": "Men: 73%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "v": 49.0,
+                "label": "Women: 49%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": 18,
+            "dx": 0,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1991,
+                "v": 79.5,
+                "label": "79%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1991,
+                "v": 51.1,
+                "label": "51%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gap-extremes",
+      "title": "Largest and smallest gaps in women's labour force participation",
+      "description": "In Iraq, Pakistan, Iran, Afghanistan and Saudi Arabia, women's participation is about 50 to 60 points below men's. In Burundi, Ghana and Angola it is within two points. Latest year with national data, 143 countries.",
+      "resourceName": "latest",
+      "specType": "plot",
+      "spec": {
+        "height": 560,
+        "marginLeft": 210,
+        "x": {
+          "tickFormat": "d",
+          "domain": [
+            -65,
+            5
+          ],
+          "label": "Women's rate minus men's rate (percentage points)"
+        },
+        "y": {
+          "grid": false
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "participation_gap_pp",
+            "y": "area",
+            "fill": "#111827",
+            "filter": [
+              {
+                "field": "gap_extreme",
+                "eq": "largest"
+              }
+            ],
+            "sort": "-participation_gap_pp"
+          },
+          {
+            "type": "barX",
+            "x": "participation_gap_pp",
+            "y": "area",
+            "fill": "#8b929d",
+            "filter": [
+              {
+                "field": "gap_extreme",
+                "eq": "smallest"
+              }
+            ],
+            "sort": "-participation_gap_pp"
+          },
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "x": 0
+              }
+            ],
+            "x": "x",
+            "stroke": "#9ca3af",
+            "strokeDasharray": "4,4",
+            "tip": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "women-managers-world",
+      "title": "Women's share of managers in the world, 2000 to 2025",
+      "description": "Women held 31% of management jobs worldwide in 2025, up from 25% in 2000. In the typical country the share is 36%; in 12 of 163 countries with recent data women hold half or more.",
+      "resourceName": "women-in-management",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "domain": [
+            2000,
+            2025
+          ]
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            50
+          ],
+          "label": "Women as a share of managers (%)"
+        },
+        "marks": [
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "women_share_pct",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "filter": [
+              {
+                "field": "area_code",
+                "eq": "X01"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              }
+            ],
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "women_share_pct",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "area_code",
+                "eq": "X01"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 50
+              }
+            ],
+            "y": "v",
+            "stroke": "#9ca3af",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2000,
+                "v": 24.8,
+                "label": "2000: 25%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "v": 31.3,
+                "label": "2025: 31%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    }
+  ]
+}

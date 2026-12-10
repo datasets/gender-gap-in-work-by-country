@@ -1,0 +1,51 @@
+# Refreshes the ILO gender series (participation by sex, women in managerial positions, gender wage gap) from
+# ILOSTAT's keyless bulk download (rplumber.ilo.org) and rebuilds data/*.csv.
+# ILO publishes a new modelled estimates edition each year (named in the participation indicator's label, e.g.
+# "Nov. 2026") and revises the other two series as countries report, so this runs monthly (7th, UTC).
+# When the data changed it passes the data gate (datasets/datapressr) and is committed to main; an issue
+# flags the quoted figures for an agent to update (README, FACT.md, datapackage.json description and view text).
+name: update
+on:
+  schedule:
+    - cron: "23 6 7 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Record the current edition
+        id: before
+        run: echo "edition=$(node -p 'require("./archive/sources.json").edition')" >> "$GITHUB_OUTPUT"
+      - name: Fetch the latest ILOSTAT files
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.before.outputs.edition }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "ILO data unchanged; nothing to commit"
+            exit 0
+          fi
+          after=$(node -p 'require("./archive/sources.json").edition')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/ archive/
+          git commit -m "Update gender gap series from ILOSTAT (ILO modelled estimates, $after)"
+          git push origin HEAD:main
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "gender-gap-in-work-by-country refreshed on $(date -u +%F) (ILO edition $after): update the quoted figures" \
+            --body "The refresh found changed ILOSTAT data (edition was $BEFORE, now $after); the data gate passed and the data is on main. For an agent (no human review needed): rerun node scripts/factcheck.js, then update README.md (lede, What stands out, caveats), FACT.md, archive/PROVENANCE.md, the datapackage.json description, version and view text and label values (years 2025 in the view filters, descriptions and labels), and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
