@@ -552,20 +552,7 @@
             "filter": [
               {
                 "field": "gap_extreme",
-                "eq": "largest"
-              }
-            ],
-            "sort": "-participation_gap_pp"
-          },
-          {
-            "type": "barX",
-            "x": "participation_gap_pp",
-            "y": "area",
-            "fill": "#8b929d",
-            "filter": [
-              {
-                "field": "gap_extreme",
-                "eq": "smallest"
+                "notNull": true
               }
             ],
             "sort": "-participation_gap_pp"
