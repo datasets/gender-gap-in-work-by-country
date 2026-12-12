@@ -1,7 +1,7 @@
 {
   "name": "gender-gap-in-work-by-country",
-  "title": "Gender Gap in Work by Country",
-  "description": "How many women and men take part in the workforce in about 180 countries from 1990, with women's share of managers and the gender pay gap. In 2025, 49% of the world's women of working age were in the labour force, against 73% of men.",
+  "title": "Gender gap in work by country",
+  "description": "Just under half of the world's women of working age are in the labour force, against nearly three in four men. Labour force participation for women and men in about 180 countries since 1990, with women's share of managers and the gender pay gap, from the International Labour Organization.",
   "status": "monitored",
   "version": "2026.11.0",
   "keywords": [
@@ -357,8 +357,8 @@
   "views": [
     {
       "name": "world-participation",
-      "title": "Women and men in the world's labour force, 1991 to 2025",
-      "description": "About 49% of the world's women of working age were in the labour force in 2025, against 73% of men. The gap has narrowed from 28 points in 1991 to 24, but mostly because fewer men take part: the male rate fell from 79%, the female rate from 51%.",
+      "title": "Half of women are in the labour force, against nearly three in four men",
+      "description": "Share of people of working age who are working or looking for work, worldwide. The gap has narrowed from 28 points in 1991 to 24, mostly because fewer men take part.",
       "resourceName": "participation-gap",
       "specType": "plot",
       "spec": {
@@ -525,8 +525,8 @@
     },
     {
       "name": "gap-extremes",
-      "title": "Largest and smallest gaps in women's labour force participation",
-      "description": "In Iraq, Pakistan, Iran, Afghanistan and Saudi Arabia, women's participation is about 50 to 60 points below men's. In Burundi, Ghana and Angola it is within two points. Latest year with national data, 143 countries.",
+      "title": "In Iraq, Pakistan and Iran, women's participation is more than 50 points below men's",
+      "description": "Women's labour force participation rate minus men's, in percentage points: the ten largest and ten smallest gaps among 143 countries, latest year with national data.",
       "resourceName": "latest",
       "specType": "plot",
       "spec": {
@@ -574,8 +574,8 @@
     },
     {
       "name": "women-managers-world",
-      "title": "Women's share of managers in the world, 2000 to 2025",
-      "description": "Women held 31% of management jobs worldwide in 2025, up from 25% in 2000. In the typical country the share is 36%; in 12 of 163 countries with recent data women hold half or more.",
+      "title": "Women hold fewer than a third of the world's management jobs",
+      "description": "Women's share of managers worldwide: 31% in 2025, up from 25% in 2000. In 12 of 163 countries with recent data, women hold half or more.",
       "resourceName": "women-in-management",
       "specType": "plot",
       "spec": {
